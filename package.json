@@ -67,5 +67,10 @@
     "oxlint": "^1.76.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
+  },
+  "overrides": {
+    "cmake-js": {
+      "tar": "^8.1.1"
+    }
   }
 }
