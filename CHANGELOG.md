@@ -3,6 +3,53 @@
 All notable changes to ccu-mcp are documented here. Each release is a tag
 `vX.Y.Z` on `main`.
 
+## v1.11.9 — 2026-12-24
+
+Dependency maintenance, mainly to clear a critical advisory from the container
+image. **No code changes**: every tool, flag and configuration variable behaves
+exactly as in v1.11.8, and the runtime dependency ranges in `package.json` are
+unchanged. npm consumers already resolve the bumps below on a fresh install;
+the container image, built from the committed lockfile, picks them up with this
+release.
+
+### Security
+
+- `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, critical;
+  GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f, high): command and argument
+  injection when spawning processes on Windows. It is pulled in by the MCP SDK,
+  which loads it only in its stdio *client*. ccu-mcp is a server and never
+  imports that module, so it was not exploitable, but scanners flag the v1.11.8
+  image. Lockfile only (#344).
+- `hono` 4.13.13 → 4.13.28: four moderate and two low advisories
+  (GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq, GHSA-46wx-v44x-9hh2,
+  GHSA-4h7h-rv7c-7m2v, GHSA-3gg2-335m-rxc6, GHSA-fchq-xxfc-3c5m) in its router,
+  middleware, `css` helper and AWS Lambda adapters. It is also pulled in by the
+  MCP SDK; ccu-mcp does not use Hono's routing or middleware. Lockfile only
+  (#326, #344, #361).
+
+### Dependencies
+
+- `@modelcontextprotocol/sdk` 1.32.2 → 1.32.3 (#360) and `undici`
+  8.12.4 → 8.14.1 (#330, #342, #350), both lockfile only.
+- Container base image `node:24-alpine` re-pinned to a current digest
+  (#327, #347, #351, #357). It stays on the same Node 24 line.
+
+### Internal
+
+- Dev-only advisories cleared: `semver` 7.8.4 → 7.8.6 and 6.3.1 → 6.3.2
+  (GHSA-rfgr-cjwv-66j6, #362), and `tar` 7.5.22 → 8.1.1 through an override
+  scoped to `cmake-js` (#344). Both come in through the fuzzer and are not part
+  of the npm package or the image.
+- Dev tooling: `typescript` 7.0 → 7.1 (#358), `oxlint` 1.92 → 1.98 (#328, #332,
+  #341, #349, #354, #356), `vitest` and `@vitest/coverage-v8` 5.1.0 → 5.1.2
+  (#329, #338), `fast-check` 4.10 → 4.11 (#334, #340), `@types/node`
+  (#339, #352).
+- CI: Dependabot auto-merge now runs on `pull_request` and merges directly when
+  the PR is already green (#346). Actions bumped: `github/codeql-action` (#331,
+  #337, #353, #355), `actions/dependency-review-action` (#333),
+  `actions/setup-go` (#336), `ossf/scorecard-action` (#335) and
+  `actions/setup-node` (#348).
+
 ## v1.11.8 — 2026-11-10
 
 Dependency maintenance, mainly to refresh the container image. **No code

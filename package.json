@@ -1,6 +1,6 @@
 {
   "name": "ccu-mcp",
-  "version": "1.11.8",
+  "version": "1.11.9",
   "description": "MCP server for controlling HomeMatic smart home devices via the CCU JSON-RPC API",
   "mcpName": "io.github.claymore666/ccu-mcp",
   "type": "module",
@@ -67,5 +67,10 @@
     "oxlint": "^1.76.0",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
+  },
+  "overrides": {
+    "cmake-js": {
+      "tar": "^8.1.1"
+    }
   }
 }

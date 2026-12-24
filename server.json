@@ -6,12 +6,12 @@
     "url": "https://github.com/claymore666/ccu-mcp",
     "source": "github"
   },
-  "version": "1.11.8",
+  "version": "1.11.9",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "ccu-mcp",
-      "version": "1.11.8",
+      "version": "1.11.9",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
